@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Marin Payments – Merchant Services, POS Systems & Business Funding</title>
+<meta name="description" content="Marin Payments offers credit card processing, POS systems, business funding, ATM solutions, and cash discount programs for small and mid-sized businesses nationwide."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+/* ── RESET & TOKENS ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B1D3A;--blue:#1A3C6E;--accent:#2E7BEA;--sky:#5BA4F5;
+  --slate:#4A5568;--muted:#718096;--light:#EEF4FD;--bg:#FAFBFF;
+  --gold:#F5A623;--green:#27AE60;--white:#fff;
+  --r:14px;--sh:0 4px 24px rgba(11,29,58,.10);--sh2:0 12px 48px rgba(11,29,58,.16);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--navy);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{font-family:'Sora',sans-serif;line-height:1.2;letter-spacing:-.02em}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+ul{list-style:none}
+
+/* ── NAV ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(11,29,58,.08);
+  padding:0 clamp(16px,5vw,72px);
+  display:flex;align-items:center;justify-content:space-between;
+  height:68px;transition:box-shadow .3s;
+}
+#nav.scrolled{box-shadow:var(--sh)}
+.nav-logo{font-family:'Sora',sans-serif;font-weight:800;font-size:1.3rem;color:var(--navy);display:flex;align-items:center;gap:9px;cursor:pointer}
+.nav-logo span{color:var(--accent)}
+.logo-box{width:34px;height:34px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-box svg{display:block}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{color:var(--slate);font-size:.88rem;font-weight:500;padding:6px 11px;border-radius:8px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);background:var(--light)}
+.nav-cta{background:var(--accent)!important;color:#fff!important;font-weight:700!important;border-radius:8px!important;padding:8px 18px!important}
+.nav-cta:hover{background:var(--blue)!important;transform:translateY(-1px);box-shadow:0 4px 14px rgba(46,123,234,.4)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--navy);border-radius:2px;transition:all .3s}
+#mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid rgba(11,29,58,.08);padding:14px 20px;flex-direction:column;gap:4px;z-index:998;box-shadow:var(--sh2)}
+#mobile-menu.open{display:flex}
+#mobile-menu a{color:var(--slate);font-weight:500;padding:10px 10px;border-radius:8px;cursor:pointer;display:block;transition:all .2s}
+#mobile-menu a:hover{background:var(--light);color:var(--accent)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'Sora',sans-serif;font-weight:600;font-size:.9rem;padding:12px 24px;border-radius:10px;border:none;cursor:pointer;transition:all .25s;letter-spacing:.01em;white-space:nowrap}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#1a67d1;transform:translateY(-2px);box-shadow:0 8px 24px rgba(46,123,234,.38)}
+.btn-secondary{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn-secondary:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-white:hover{background:var(--light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.btn-outline-white{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.btn-outline-white:hover{background:rgba(255,255,255,.13);border-color:#fff}
+.btn-lg{padding:15px 30px;font-size:.97rem;border-radius:12px}
+.btn-sm{padding:8px 16px;font-size:.82rem;border-radius:8px}
+.btn-full{width:100%;justify-content:center}
+
+/* ── LAYOUT ── */
+.section{padding:clamp(56px,7vw,96px) clamp(16px,5vw,72px)}
+.container{max-width:1140px;margin:0 auto}
+.section-label{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:11px;background:var(--light);padding:3px 12px;border-radius:20px}
+.section-title{font-size:clamp(1.7rem,3.2vw,2.5rem);color:var(--navy);margin-bottom:14px}
+.section-sub{font-size:1rem;color:var(--muted);max-width:560px;line-height:1.72}
+.text-center{text-align:center}
+.text-center .section-sub{margin:0 auto}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.flex-c{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.mt8{margin-top:8px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mt32{margin-top:32px}.mt40{margin-top:40px}.mt48{margin-top:48px}
+.section-dark{background:var(--navy)}
+.section-dark .section-title{color:#fff}
+.section-dark .section-sub{color:rgba(255,255,255,.65)}
+.section-dark .section-label{background:rgba(255,255,255,.1);color:var(--sky)}
+.section-light{background:var(--light)}
+
+/* ── PAGE DISPLAY ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── HERO ── */
+.hero{
+  padding:clamp(100px,12vw,140px) clamp(16px,5vw,72px) clamp(60px,8vw,90px);
+  background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 58%,#1f4d8a 100%);
+  position:relative;overflow:hidden;
+}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.028'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.16;pointer-events:none}
+.hero-orb1{width:520px;height:520px;background:var(--sky);top:-120px;right:-120px}
+.hero-orb2{width:320px;height:320px;background:var(--gold);bottom:-100px;left:25%}
+.hero-inner{position:relative;z-index:1;max-width:1140px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);color:#fff;border-radius:20px;padding:5px 15px;font-size:.78rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-bottom:18px;border:1px solid rgba(255,255,255,.2)}
+.hero h1{font-size:clamp(2rem,4.5vw,3.6rem);color:#fff;max-width:680px;margin-bottom:18px}
+.hero h1 em{color:var(--sky);font-style:normal}
+.hero p{color:rgba(255,255,255,.78);font-size:1.05rem;max-width:540px;margin-bottom:30px;line-height:1.72}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:44px;padding-top:36px;border-top:1px solid rgba(255,255,255,.13)}
+.hero-snum{font-family:'Sora',sans-serif;font-size:1.9rem;font-weight:800;color:#fff}
+.hero-slbl{font-size:.8rem;color:rgba(255,255,255,.55);margin-top:2px}
+
+/* ── TRUST BAR ── */
+.trust-bar{background:#fff;border-bottom:1px solid rgba(11,29,58,.06);padding:18px clamp(16px,5vw,72px);display:flex;align-items:center;justify-content:center;gap:clamp(14px,3.5vw,48px);flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:7px;font-size:.85rem;font-weight:600;color:var(--slate)}
+.trust-item .ti{font-size:1.05rem}
+
+/* ── CARDS ── */
+.card{background:#fff;border-radius:var(--r);padding:26px;box-shadow:var(--sh);border:1px solid rgba(11,29,58,.06);transition:all .3s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--sh2)}
+.card-icon{width:50px;height:50px;border-radius:12px;background:var(--light);display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:1.35rem;flex-shrink:0}
+.card h3{font-size:1.05rem;color:var(--navy);margin-bottom:8px}
+.card p{color:var(--muted);font-size:.9rem;line-height:1.62}
+
+/* ── SERVICE CARDS ── */
+.svc-card{background:#fff;border-radius:var(--r);padding:28px;border:1px solid rgba(11,29,58,.07);transition:all .3s;display:flex;flex-direction:column;cursor:pointer}
+.svc-card:hover{transform:translateY(-5px);box-shadow:var(--sh2);border-color:var(--accent)}
+.svc-card h3{font-size:1.08rem;margin-bottom:9px}
+.svc-card p{flex:1;color:var(--muted);font-size:.9rem;margin-bottom:18px;line-height:1.62}
+
+/* ── WHY ── */
+.why-item{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid rgba(11,29,58,.06)}
+.why-item:last-child{border-bottom:none}
+.why-check{width:28px;height:28px;background:rgba(46,123,234,.13);color:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:.78rem;margin-top:2px}
+.why-item h4{font-size:.94rem;margin-bottom:3px}
+.why-item p{font-size:.87rem;color:var(--muted)}
+
+/* ── INDUSTRIES ── */
+.ind-grid{display:flex;flex-wrap:wrap;gap:10px}
+.ind-pill{background:#fff;border:1px solid rgba(11,29,58,.1);border-radius:9px;padding:10px 16px;font-size:.85rem;font-weight:600;color:var(--slate);display:flex;align-items:center;gap:8px;transition:all .2s;cursor:default}
+.ind-pill:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-2px)}
+
+/* ── TESTIMONIALS ── */
+.testi{background:#fff;border-radius:var(--r);padding:28px;box-shadow:var(--sh);border:1px solid rgba(11,29,58,.06);position:relative}
+.testi::before{content:'"';position:absolute;top:14px;right:18px;font-size:4.5rem;line-height:1;color:var(--light);font-family:'Sora',sans-serif;font-weight:800}
+.stars{color:var(--gold);font-size:.9rem;letter-spacing:2px;margin-bottom:10px}
+.testi-text{font-size:.9rem;color:var(--slate);line-height:1.7;margin-bottom:16px}
+.testi-author{font-weight:700;color:var(--navy);font-size:.88rem}
+.testi-role{font-size:.78rem;color:var(--muted)}
+
+/* ── FAQ ── */
+.faq-item{border:1px solid rgba(11,29,58,.08);border-radius:11px;overflow:hidden;margin-bottom:10px}
+.faq-q{width:100%;background:#fff;border:none;cursor:pointer;padding:17px 20px;text-align:left;font-family:'Sora',sans-serif;font-weight:600;font-size:.92rem;color:var(--navy);display:flex;justify-content:space-between;align-items:center;transition:background .2s}
+.faq-q:hover{background:var(--light)}
+.faq-icon{font-size:1.2rem;color:var(--accent);transition:transform .3s;flex-shrink:0;margin-left:14px;font-style:normal;font-family:'Sora',sans-serif;font-weight:700;line-height:1}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{background:var(--light);padding:0 20px;font-size:.9rem;color:var(--slate);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s}
+.faq-item.open .faq-a{max-height:300px;padding:14px 20px}
+
+/* ── FORMS ── */
+.form-card{background:#fff;border-radius:var(--r);padding:clamp(22px,4vw,40px);box-shadow:var(--sh2);border:1px solid rgba(11,29,58,.06)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.fg label{font-size:.8rem;font-weight:600;color:var(--navy)}
+.fg input,.fg textarea,.fg select{border:1.5px solid rgba(11,29,58,.13);border-radius:9px;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--navy);background:#fff;transition:border-color .2s;outline:none;width:100%}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,123,234,.1)}
+.fg textarea{resize:vertical;min-height:100px}
+.form-success{background:#e8f8ed;border:1px solid #27ae60;border-radius:11px;padding:20px;color:#1a7a45;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Sora',sans-serif}
+
+/* ── STATS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:1140px;margin:0 auto}
+.stat-box{text-align:center;padding:28px 16px;border-right:1px solid rgba(255,255,255,.1)}
+.stat-box:last-child{border-right:none}
+.stat-n{font-family:'Sora',sans-serif;font-size:2.2rem;font-weight:800;color:var(--sky)}
+.stat-l{font-size:.84rem;color:rgba(255,255,255,.58);margin-top:3px}
+
+/* ── PAGE HERO (inner pages) ── */
+.page-hero{
+  padding:clamp(100px,11vw,130px) clamp(16px,5vw,72px) clamp(48px,6vw,72px);
+  background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);
+  position:relative;overflow:hidden;
+}
+.page-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.025' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E")}
+.page-hero-inner{position:relative;z-index:1;max-width:1140px;margin:0 auto}
+.breadcrumb{display:flex;gap:7px;align-items:center;margin-bottom:13px;font-size:.78rem;color:rgba(255,255,255,.45)}
+.breadcrumb span{color:rgba(255,255,255,.25)}
+.breadcrumb a{color:rgba(255,255,255,.55);cursor:pointer;transition:color .2s}
+.breadcrumb a:hover{color:#fff}
+.page-hero h1{font-size:clamp(1.7rem,3.4vw,2.7rem);color:#fff;margin-bottom:12px}
+.page-hero p{color:rgba(255,255,255,.72);font-size:1rem;max-width:540px;line-height:1.72}
+
+/* ── CTA BAND ── */
+.cta-band{background:linear-gradient(135deg,var(--accent) 0%,#1a67d1 100%);padding:clamp(48px,7vw,80px) clamp(16px,5vw,72px);text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;inset:0;opacity:.055;background:repeating-linear-gradient(45deg,#fff,#fff 1px,transparent 1px,transparent 12px)}
+.cta-band h2{font-size:clamp(1.6rem,3.2vw,2.3rem);color:#fff;margin-bottom:10px;position:relative}
+.cta-band p{color:rgba(255,255,255,.8);margin-bottom:26px;font-size:.98rem;position:relative}
+.cta-band .flex-c{position:relative}
+
+/* ── FEATURE LIST ── */
+.feat-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.feat-list li{display:flex;align-items:flex-start;gap:9px;font-size:.91rem;color:var(--slate)}
+.feat-list li::before{content:'✓';background:var(--accent);color:#fff;min-width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:800;margin-top:3px}
+
+/* ── HIGHLIGHT BOX ── */
+.hl-box{background:linear-gradient(135deg,var(--light) 0%,#dceeff 100%);border-radius:var(--r);padding:26px;border:1px solid rgba(46,123,234,.14)}
+
+/* ── STEPS ── */
+.step{display:flex;gap:16px;margin-bottom:26px}
+.step-n{min-width:38px;height:38px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:.9rem;flex-shrink:0}
+.step h4{font-size:.95rem;margin-bottom:4px}
+.step p{font-size:.88rem;color:var(--muted)}
+
+/* ── IMG PLACEHOLDER ── */
+.img-ph{background:linear-gradient(135deg,var(--light) 0%,#d0e8ff 100%);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--accent);font-weight:600;font-size:.88rem;min-height:320px;border:2px dashed rgba(46,123,234,.22);font-family:'Sora',sans-serif;text-align:center;padding:20px}
+.img-ph .ph-icon{font-size:3rem;opacity:.45}
+.img-ph .ph-note{font-size:.74rem;color:var(--muted)}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);color:rgba(255,255,255,.65);padding:56px clamp(16px,5vw,72px) 0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding-bottom:44px}
+footer h4{color:#fff;font-size:.92rem;font-weight:700;margin-bottom:14px}
+.footer-links{display:flex;flex-direction:column;gap:8px}
+.footer-links a{color:rgba(255,255,255,.55);font-size:.86rem;transition:color .2s;cursor:pointer}
+.footer-links a:hover{color:var(--sky)}
+.footer-logo{font-family:'Sora',sans-serif;font-weight:800;font-size:1.22rem;color:#fff;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.footer-about{font-size:.86rem;line-height:1.7;color:rgba(255,255,255,.5);max-width:250px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:18px 0;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;flex-wrap:wrap;gap:10px}
+.footer-badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:4px 10px;font-size:.74rem}
+.footer-badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.contact-info-item{display:flex;gap:8px;align-items:center;font-size:.86rem;color:rgba(255,255,255,.6);margin-bottom:8px}
+.contact-info-item span{font-size:1rem}
+
+/* ── DARK CARD ── */
+.card-dark{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:24px;transition:all .3s}
+.card-dark:hover{background:rgba(255,255,255,.09);transform:translateY(-4px)}
+.card-dark h3{color:#fff;font-size:1.05rem;margin-bottom:8px}
+.card-dark p{color:rgba(255,255,255,.62);font-size:.9rem;line-height:1.62}
+.card-dark .card-icon{background:rgba(255,255,255,.1)}
+
+/* ── CONTACT BOXES ── */
+.contact-box{display:flex;gap:14px;align-items:flex-start;padding:18px;background:var(--light);border-radius:11px;margin-bottom:14px}
+.contact-box-icon{min-width:46px;height:46px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:var(--sh)}
+.contact-box h4{font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:3px}
+.contact-box .cb-detail{font-size:.92rem;font-weight:600;color:var(--accent)}
+.contact-box .cb-sub{font-size:.78rem;color:var(--muted)}
+
+/* ── QUICK FACT TABLE ── */
+.qf-table{width:100%}
+.qf-table tr{border-bottom:1px solid rgba(11,29,58,.07)}
+.qf-table tr:last-child{border-bottom:none}
+.qf-table td{padding:9px 0;font-size:.88rem}
+.qf-table td:first-child{color:var(--muted)}
+.qf-table td:last-child{font-weight:600;color:var(--navy);text-align:right}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.fade1{animation:fadeUp .6s ease both}
+.fade2{animation:fadeUp .6s .14s ease both}
+.fade3{animation:fadeUp .6s .28s ease both}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .grid-2{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr 1fr}
+  .grid-4{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat-box{border-right:none;border-bottom:1px solid rgba(255,255,255,.1)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-stats{gap:22px}
+}
+@media(max-width:620px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .grid-3{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="logo-box">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <rect x="1" y="5" width="16" height="10" rx="2" stroke="white" stroke-width="1.8"/>
+        <path d="M5 9h8M5 12h4" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    Marin<span>Payments</span>
+  </div>
+  <div class="nav-links">
+    <a onclick="showPage('home')" id="nl-home" class="active">Home</a>
+    <a onclick="showPage('about')" id="nl-about">About</a>
+    <a onclick="showPage('services')" id="nl-services">Services</a>
+    <a onclick="showPage('processing')" id="nl-processing">Processing</a>
+    <a onclick="showPage('pos')" id="nl-pos">POS Systems</a>
+    <a onclick="showPage('funding')" id="nl-funding">Funding</a>
+    <a onclick="showPage('atm')" id="nl-atm">ATM</a>
+    <a onclick="showPage('cash')" id="nl-cash">Cash Discount</a>
+    <a onclick="showPage('contact')" id="nl-contact" class="nav-cta">Get a Quote</a>
+  </div>
+  <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── MOBILE MENU ── -->
+<div id="mobile-menu">
+  <a onclick="showPage('home')">Home</a>
+  <a onclick="showPage('about')">About</a>
+  <a onclick="showPage('services')">Services</a>
+  <a onclick="showPage('processing')">Payment Processing</a>
+  <a onclick="showPage('pos')">POS Systems</a>
+  <a onclick="showPage('funding')">Business Funding</a>
+  <a onclick="showPage('atm')">ATM Solutions</a>
+  <a onclick="showPage('cash')">Cash Discount Program</a>
+  <a onclick="showPage('contact')" style="color:var(--accent);font-weight:700">→ Get a Free Quote</a>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-orb hero-orb1"></div>
+    <div class="hero-orb hero-orb2"></div>
+    <div class="hero-inner">
+      <div class="hero-badge fade1">🛡️ &nbsp;Trusted by 2,000+ Business Owners Nationwide</div>
+      <h1 class="fade2">Simple Payment Solutions for <em>Growing Businesses</em></h1>
+      <p class="fade2">Credit Card Processing, POS Systems, Business Funding, ATM Solutions, and Cash Discount Programs — all tailored for modern businesses that demand more.</p>
+      <div class="hero-btns fade3">
+        <button class="btn btn-white btn-lg" onclick="showPage('contact')">Get Approved Today &nbsp;→</button>
+        <button class="btn btn-outline-white btn-lg" onclick="showPage('contact')">Free Cost Analysis</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hero-snum">2,000+</div><div class="hero-slbl">Business Clients</div></div>
+        <div><div class="hero-snum">$500M+</div><div class="hero-slbl">Processed Annually</div></div>
+        <div><div class="hero-snum">24–48hr</div><div class="hero-slbl">Approval Time</div></div>
+        <div><div class="hero-snum">50 States</div><div class="hero-slbl">Nationwide Coverage</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Bar -->
+  <div class="trust-bar">
+    <div class="trust-item"><span class="ti">⚡</span> Fast Approvals</div>
+    <div class="trust-item"><span class="ti">💲</span> Competitive Rates</div>
+    <div class="trust-item"><span class="ti">🖥️</span> Modern Equipment</div>
+    <div class="trust-item"><span class="ti">⚙️</span> Flexible Solutions</div>
+    <div class="trust-item"><span class="ti">🤝</span> Reliable Support</div>
+    <div class="trust-item"><span class="ti">🔒</span> PCI Compliant</div>
+  </div>
+
+  <!-- Services -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">What We Offer</span>
+        <h2 class="section-title">Everything Your Business Needs to Get Paid</h2>
+        <p class="section-sub">From accepting your first card transaction to managing cash flow and adding a revenue-generating ATM — Marin Payments covers it all.</p>
+      </div>
+      <div class="grid-3 mt40" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="svc-card" onclick="showPage('processing')">
+          <div class="card-icon">💳</div>
+          <h3>Payment Processing</h3>
+          <p>Accept all major cards with competitive rates and next-day funding. Simple, affordable, and reliable for any business type.</p>
+          <button class="btn btn-secondary btn-sm">Learn More →</button>
+        </div>
+        <div class="svc-card" onclick="showPage('pos')">
+          <div class="card-icon">🖥️</div>
+          <h3>POS Systems</h3>
+          <p>Smart point-of-sale systems with inventory tracking, employee management, and reporting for retail and restaurants.</p>
+          <button class="btn btn-secondary btn-sm">Learn More →</button>
+        </div>
+        <div class="svc-card" onclick="showPage('funding')">
+          <div class="card-icon">💼</div>
+          <h3>Business Funding</h3>
+          <p>Fast working capital to cover payroll, inventory, or expansion without the hassle of a traditional bank loan.</p>
+          <button class="btn btn-secondary btn-sm">Learn More →</button>
+        </div>
+        <div class="svc-card" onclick="showPage('atm')">
+          <div class="card-icon">🏧</div>
+          <h3>ATM Solutions</h3>
+          <p>Add an ATM, create a revenue stream. We handle placement, installation, and ongoing support for your location.</p>
+          <button class="btn btn-secondary btn-sm">Learn More →</button>
+        </div>
+        <div class="svc-card" onclick="showPage('cash')">
+          <div class="card-icon">💰</div>
+          <h3>Cash Discount Program</h3>
+          <p>Offset processing costs legally and transparently. Reduce or eliminate card fees with a compliant program.</p>
+          <button class="btn btn-secondary btn-sm">Learn More →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Dark -->
+  <div class="section-dark">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-n">98%</div><div class="stat-l">Merchant Satisfaction Rate</div></div>
+      <div class="stat-box"><div class="stat-n">Next-Day</div><div class="stat-l">Funding Available</div></div>
+      <div class="stat-box"><div class="stat-n">$0</div><div class="stat-l">Equipment on Select Plans</div></div>
+      <div class="stat-box"><div class="stat-n">24/7</div><div class="stat-l">Customer Support</div></div>
+    </div>
+  </div>
+
+  <!-- Why Us + Form -->
+  <section class="section section-light">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <span class="section-label">Why Marin Payments</span>
+          <h2 class="section-title">A Partner That Actually Works for You</h2>
+          <p class="section-sub" style="margin-bottom:26px">We don't just sell merchant accounts. We build long-term relationships with business owners who want straightforward solutions and real support.</p>
+          <div class="why-item"><div class="why-check">✓</div><div><h4>Transparent Pricing, No Surprises</h4><p>Clear, honest pricing with no hidden fees or confusing rate structures tailored to your business.</p></div></div>
+          <div class="why-item"><div class="why-check">✓</div><div><h4>Fast, Simple Onboarding</h4><p>Most merchants are approved and processing within 24–48 hours. We handle the paperwork.</p></div></div>
+          <div class="why-item"><div class="why-check">✓</div><div><h4>Customized for Every Business</h4><p>Programs designed to fit your volume, industry, and specific goals — not a one-size-fits-all approach.</p></div></div>
+          <div class="why-item"><div class="why-check">✓</div><div><h4>Tools to Reduce Fees</h4><p>From cash discount to next-day funding — practical tools to keep more of what you earn.</p></div></div>
+          <div class="why-item"><div class="why-check">✓</div><div><h4>Responsive, Dedicated Support</h4><p>When you call us, you reach a real person who knows your account and your business.</p></div></div>
+        </div>
+        <div class="form-card">
+          <h3 style="margin-bottom:6px">Get Your Free Cost Analysis</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-bottom:20px">Send us your last processing statement and we'll show you exactly where you can save.</p>
+          <form onsubmit="submitForm(event,'home-form','home-success')">
+            <div class="form-row">
+              <div class="fg"><label>Full Name *</label><input required placeholder="Jane Smith"/></div>
+              <div class="fg"><label>Phone *</label><input required placeholder="(555) 000-0000"/></div>
+            </div>
+            <div class="fg"><label>Email Address *</label><input required type="email" placeholder="you@business.com"/></div>
+            <div class="fg"><label>Business Name</label><input placeholder="My Business LLC"/></div>
+            <button type="submit" class="btn btn-primary btn-full">Get My Free Consultation →</button>
+            <p style="font-size:.74rem;color:#aaa;text-align:center;margin-top:8px">No commitment required. We respond within 24 hours.</p>
+          </form>
+          <div id="home-success" class="form-success" style="display:none">✅ &nbsp;Thank you! A specialist will contact you within 1 business day.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Industries Served</span>
+        <h2 class="section-title">Built for the Businesses That Drive America</h2>
+        <p class="section-sub">We specialize in payment solutions for diverse industries, with programs tailored to fit your unique volume, risk profile, and operational needs.</p>
+      </div>
+      <div class="ind-grid mt40" style="justify-content:center">
+        <div class="ind-pill">🏪 Retail</div>
+        <div class="ind-pill">🍽️ Restaurants</div>
+        <div class="ind-pill">⚕️ Medical Offices</div>
+        <div class="ind-pill">🔧 Auto Repair</div>
+        <div class="ind-pill">🏗️ Contractors</div>
+        <div class="ind-pill">💼 Professional Services</div>
+        <div class="ind-pill">🏬 Convenience Stores</div>
+        <div class="ind-pill">🛒 E-Commerce</div>
+        <div class="ind-pill">🏨 Hotels & Hospitality</div>
+        <div class="ind-pill">💇 Salons & Spas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section-light">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Client Stories</span>
+        <h2 class="section-title">Real Business Owners, Real Results</h2>
+      </div>
+      <div class="grid-3 mt40">
+        <div class="testi">
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">"Switching to Marin Payments cut our processing costs by nearly 30%. The onboarding was quick, the team was genuinely helpful, and everything just works. I wish I had made the switch sooner."</p>
+          <div class="testi-author">Maria T.</div>
+          <div class="testi-role">Owner, Coastal Café</div>
+        </div>
+        <div class="testi">
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">"We needed funding fast to cover a large equipment purchase. Marin Payments walked us through the whole process and had funds in our account within days. No hoops, no runaround — just results."</p>
+          <div class="testi-author">James R.</div>
+          <div class="testi-role">Owner, R&R Auto Repair</div>
+        </div>
+        <div class="testi">
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">"The POS system they set up has completely transformed how we run our store. Inventory tracking, real-time reports, and a checkout experience our customers love. I recommend Marin Payments to every business owner I know."</p>
+          <div class="testi-author">Sandra K.</div>
+          <div class="testi-role">Owner, Bloom Boutique</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container" style="max-width:720px">
+      <div class="text-center">
+        <span class="section-label">Common Questions</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="mt40">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How long does it take to get approved? <i class="faq-icon">+</i></button>
+          <div class="faq-a">Most merchants are approved within 24–48 business hours. Once approved, equipment is typically shipped or installed within a few days depending on your setup and location.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Are there long-term contracts? <i class="faq-icon">+</i></button>
+          <div class="faq-a">We offer flexible month-to-month agreements on most programs. We'll walk you through all contract terms before you commit so there are never any surprises down the line.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What types of businesses do you work with? <i class="faq-icon">+</i></button>
+          <div class="faq-a">We work with small and mid-sized businesses across retail, restaurants, medical, auto repair, contractors, professional services, e-commerce, convenience stores, and many more industries nationwide.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How does the cash discount program work? <i class="faq-icon">+</i></button>
+          <div class="faq-a">A cash discount program posts a standard service price and offers a discount to customers who choose to pay with cash. Card-paying customers pay the standard posted price. It's a compliant, transparent way to significantly reduce your monthly processing costs.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Can I keep my current equipment? <i class="faq-icon">+</i></button>
+          <div class="faq-a">In many cases, yes. We'll evaluate your current terminals and systems to determine compatibility. If new equipment is needed, we offer options that fit your budget, including free equipment on select programs.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Do you service businesses nationwide? <i class="faq-icon">+</i></button>
+          <div class="faq-a">Yes — we serve businesses in all 50 states. Wherever your business is located, our team has the infrastructure and experience to set you up quickly and support you long-term.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Band -->
+  <div class="cta-band">
+    <h2>Ready to Lower Costs and Simplify Payments?</h2>
+    <p>Join thousands of business owners who trust Marin Payments for reliable, transparent merchant services.</p>
+    <div class="flex-c">
+      <button class="btn btn-white btn-lg" onclick="showPage('contact')">Request a Quote →</button>
+      <button class="btn btn-outline-white btn-lg" onclick="showPage('contact')">Speak With a Specialist</button>
+    </div>
+  </div>
+
+</div><!-- /home -->
+
+
+<!-- ════════════════════════════════════════════════════════
+     ABOUT PAGE
+════════════════════════════════════════════════════════ -->
+<div id="page-about" class="page">
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('home')">Home</a> <span>›</span> About</div>
+      <h1>Built Around Your Business</h1>
+      <p>We started Marin Payments because small business owners deserve the same quality of financial tools that large enterprises enjoy — without the runaround, the hidden fees, or the indifference.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <span class="section-label">Our Mission</span>
+          <h2 class="section-title">Simplifying Payments for Businesses That Drive Growth</h2>
+          <p style="color:var(--muted);margin-bottom:16px">Marin Payments was founded with one clear purpose: to give small and mid-sized business owners access to modern, affordable, and genuinely useful payment solutions.</p>
+          <p style="color:var(--muted);margin-bottom:16px">We've seen firsthand how confusing and costly merchant services can be. Outdated equipment, surprise fees, and unresponsive processors leave too many businesses at a disadvantage. We set out to change that.</p>
+          <p style="color:var(--muted)">Today, we serve businesses across every major industry — from family-owned restaurants and auto shops to medical offices and e-commerce brands. Our goal is always the same: make payments simpler, more affordable, and more effective.</p>
+        </div>
+        <div class="img-ph">
+          <span class="ph-icon">🏢</span>
+          <span>Team / Office Photo</span>
+          <span class="ph-note">Suggested: Professional team photo or modern office setting</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">What Makes Us Different</span>
+        <h2 class="section-title">A Company That Puts Business Owners First</h2>
+      </div>
+      <div class="grid-3 mt40">
+        <div class="card"><div class="card-icon">🛡️</div><h3>Honest, Transparent Pricing</h3><p>No hidden markups. No surprise fees. We explain every line of your statement so you always know exactly what you're paying and why.</p></div>
+        <div class="card"><div class="card-icon">⚡</div><h3>Speed That Matches Your Pace</h3><p>From approvals to equipment delivery to funding, we move quickly and keep you informed at every step of the process.</p></div>
+        <div class="card"><div class="card-icon">🤝</div><h3>Support That Knows Your Name</h3><p>When you call us, you speak with someone who knows your account, your industry, and your setup. We're your partner — not a call center.</p></div>
+        <div class="card"><div class="card-icon">⚙️</div><h3>Technology Built for Today</h3><p>From advanced POS platforms to modern card terminals and secure payment gateways, we equip businesses with tools that work and scale.</p></div>
+        <div class="card"><div class="card-icon">📈</div><h3>Programs Tailored for You</h3><p>We start with a real conversation, understand your volume and goals, and build a program that fits your business — not one that just closes a sale.</p></div>
+        <div class="card"><div class="card-icon">🌐</div><h3>Nationwide Reach</h3><p>We serve businesses across all 50 states. Wherever your business operates, our team is ready to deliver the solutions and support you need.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container text-center">
+      <span class="section-label">Our Commitment</span>
+      <h2 class="section-title" style="max-width:620px;margin:0 auto 14px">We Don't Win Unless You Win</h2>
+      <p class="section-sub" style="margin:0 auto 32px">Our success is tied directly to yours. When your processing costs go down, when your business gets funded faster, when your checkout runs smoother — that's the work we're here to do every single day.</p>
+      <button class="btn btn-white btn-lg" onclick="showPage('contact')">Talk to Our Team →</button>
+    </div>
+  </section>
+
+</div><!-- /about -->
+
+
+<!-- ════════════════════════════════════════════════════════
+     SERVICES PAGE
+════════════════════════════════════════════════════════ -->
+<div id="page-services" class="page">
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('home')">Home</a> <span>›</span> Services</div>
+      <h1>Complete Payment Solutions for Every Business</h1>
+      <p>From your first card swipe to long-term funding solutions — Marin Payments has everything you need to accept payments, access capital, and grow with confidence.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- Processing -->
+      <div style="margin-bottom:52px;padding-bottom:52px;border-bottom:1px solid rgba(11,29,58,.07)">
+        <div class="grid-2" style="align-items:start">
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <div class="card-icon" style="margin:0">💳</div>
+              <h2 style="font-size:1.45rem">Payment Processing</h2>
+            </div>
+            <p style="color:var(--muted);margin-bottom:20px">Accept Visa, Mastercard, AMEX, and Discover with competitive rates, fast deposits, and reliable terminals for any business environment.</p>
+            <ul class="feat-list">
+              <li>Next-day funding available on approved accounts</li>
+              <li>In-store, online, and mobile processing solutions</li>
+              <li>Competitive flat-rate and interchange-plus pricing</li>
+              <li>Secure, PCI-compliant gateway and terminals</li>
+            </ul>
+            <button class="btn btn-primary mt24" onclick="showPage('processing')">Learn More About Processing →</button>
+          </div>
+          <div class="hl-box">
+            <p style="font-family:'Sora',sans-serif;font-weight:700;font-size:.9rem;color:var(--navy);margin-bottom:12px">Quick Facts</p>
+            <table class="qf-table"><tbody>
+              <tr><td>Rates</td><td>Starting at interchange + 0.10%</td></tr>
+              <tr><td>Funding</td><td>Next-day on most accounts</td></tr>
+              <tr><td>Support</td><td>Dedicated account specialist</td></tr>
+              <tr><td>Availability</td><td>All 50 states</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- POS -->
+      <div style="margin-bottom:52px;padding-bottom:52px;border-bottom:1px solid rgba(11,29,58,.07)">
+        <div class="grid-2" style="align-items:start">
+          <div class="hl-box">
+            <p style="font-family:'Sora',sans-serif;font-weight:700;font-size:.9rem;color:var(--navy);margin-bottom:12px">Quick Facts</p>
+            <table class="qf-table"><tbody>
+              <tr><td>Setup Time</td><td>Typically 1–3 business days</td></tr>
+              <tr><td>Industries</td><td>Retail, restaurant, service</td></tr>
+              <tr><td>Support</td><td>Dedicated account specialist</td></tr>
+              <tr><td>Availability</td><td>All 50 states</td></tr>
+            </tbody></table>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <div class="card-icon" style="margin:0">🖥️</div>
+              <h2 style="font-size:1.45rem">POS Systems</h2>
+            </div>
+            <p style="color:var(--muted);margin-bottom:20px">Smart point-of-sale solutions designed for retail shops, restaurants, and service businesses that need more than just a register.</p>
+            <ul class="feat-list">
+              <li>Inventory and menu management built in</li>
+              <li>Employee time tracking and access controls</li>
+              <li>Real-time sales reporting and trend analysis</li>
+              <li>Cloud-based access from any device, anywhere</li>
+            </ul>
+            <button class="btn btn-primary mt24" onclick="showPage('pos')">Learn More About POS Systems →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Funding -->
+      <div style="margin-bottom:52px;padding-bottom:52px;border-bottom:1px solid rgba(11,29,58,.07)">
+        <div class="grid-2" style="align-items:start">
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <div class="card-icon" style="margin:0">💼</div>
+              <h2 style="font-size:1.45rem">Business Funding</h2>
+            </div>
+            <p style="color:var(--muted);margin-bottom:20px">Access working capital through merchant cash advance programs designed for speed, flexibility, and minimal friction.</p>
+            <ul class="feat-list">
+              <li>Decisions in as little as 24 hours</li>
+              <li>Flexible repayment based on daily card sales</li>
+              <li>Funds for inventory, payroll, or expansion</li>
+              <li>No fixed monthly payments or collateral required</li>
+            </ul>
+            <button class="btn btn-primary mt24" onclick="showPage('funding')">Learn More About Funding →</button>
+          </div>
+          <div class="hl-box">
+            <p style="font-family:'Sora',sans-serif;font-weight:700;font-size:.9rem;color:var(--navy);margin-bottom:12px">Quick Facts</p>
+            <table class="qf-table"><tbody>
+              <tr><td>Decision Speed</td><td>As fast as 24 hours</td></tr>
+              <tr><td>Funding Time</td><td>1–3 business days typical</td></tr>
+              <tr><td>Repayment</td><td>Flexible, tied to daily sales</td></tr>
+              <tr><td>Availability</td><td>All 50 states</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ATM -->
+      <div style="margin-bottom:52px;padding-bottom:52px;border-bottom:1px solid rgba(11,29,58,.07)">
+        <div class="grid-2" style="align-items:start">
+          <div class="hl-box">
+            <p style="font-family:'Sora',sans-serif;font-weight:700;font-size:.9rem;color:var(--navy);margin-bottom:12px">Quick Facts</p>
+            <table class="qf-table"><tbody>
+              <tr><td>Placement Cost</td><td>Free for qualified locations</td></tr>
+              <tr><td>Revenue</td><td>Surcharge per transaction</td></tr>
+              <tr><td>Monitoring</td><td>24/7 remote support</td></tr>
+              <tr><td>Availability</td><td>All 50 states</td></tr>
+            </tbody></table>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <div class="card-icon" style="margin:0">🏧</div>
+              <h2 style="font-size:1.45rem">ATM Solutions</h2>
+            </div>
+            <p style="color:var(--muted);margin-bottom:20px">Put an ATM in your business and earn passive income while giving customers the convenience of on-site cash access.</p>
+            <ul class="feat-list">
+              <li>Free ATM placement for qualified locations</li>
+              <li>Surcharge revenue paid back to your business</li>
+              <li>Full installation, maintenance, and technical support</li>
+              <li>24/7 monitoring and compliance management</li>
+            </ul>
+            <button class="btn btn-primary mt24" onclick="showPage('atm')">Learn More About ATM Solutions →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cash Discount -->
+      <div>
+        <div class="grid-2" style="align-items:start">
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <div class="card-icon" style="margin:0">💰</div>
+              <h2 style="font-size:1.45rem">Cash Discount Program</h2>
+            </div>
+            <p style="color:var(--muted);margin-bottom:20px">Reduce or eliminate your credit card processing fees with a transparent, compliant cash discount program built around your business.</p>
+            <ul class="feat-list">
+              <li>Offset processing costs legally and compliantly</li>
+              <li>Works with most modern terminal setups</li>
+              <li>Clear disclosure to customers at point of sale</li>
+              <li>Customized for your industry and transaction volume</li>
+            </ul>
+            <button class="btn btn-primary mt24" onclick="showPage('cash')">Learn More About Cash Discount →</button>
+          </div>
+          <div class="hl-box">
+            <p style="font-family:'Sora',sans-serif;font-weight:700;font-size:.9rem;color:var(--navy);margin-bottom:12px">Quick Facts</p>
+            <table class="qf-table"><tbody>
+              <tr><td>Potential Savings</td><td>Offset up to 100% of card fees</td></tr>
+              <tr><td>Compliance</td><td>Card network compliant</td></tr>
+              <tr><td>Setup</td><td>Works with most terminals</td></tr>
+              <tr><td>Availability</td><td>All 50 states</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Not Sure Which Solution Is Right for You?</h2>
+    <p>Talk to one of our specialists. We'll learn about your business and recommend the right combination of services — no pressure, no guesswork.</p>
+    <div class="flex-c">
+      <button class="btn btn-white btn-lg" onclick="showPage('contact')">Request a Quote →</button>
+      <button class="btn btn-outline-white btn-lg" onclick="showPage('contact')">Speak With a Specialist</button>
+    </div>
+  </div>
+
+</div><!-- /services -->
+
+
+<!-- ════════════════════════════════════════════════════════
+     PAYMENT PROCESSING PAGE
+════════════════════════════════════════════════════════ -->
+<div id="page-processing" class="page">
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('home')">Home</a> <span>›</span> <a onclick="showPage('services')">Services</a> <span>›</span> Payment Processing</div>
+      <h1>Credit Card Processing That Actually Works for You</h1>
+      <p>Competitive rates, fast deposits, and reliable terminals for every type of business. Accepting payments should be easy — and with Marin Payments, it is.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <span class="section-label">Payment Processing</span>
+          <h2 class="section-title">Secure, Fast, and Cost-Effective Processing for Every Transaction</h2>
+          <p style="color:var(--muted);margin-bottom:16px">Whether you're running a retail shop, serving tables, managing a mobile business, or processing orders online — Marin Payments delivers a processing solution built around how you actually work.</p>
+          <p style="color:var(--muted);margin-bottom:24px">We support all major card brands and payment types including contactless, chip, swipe, and digital wallets like Apple Pay and Google Pay. Our platform is built on secure, PCI-compliant infrastructure with transparent pricing and no hidden charges.</p>
+          <ul class="feat-list">
+            <li>Accept Visa, Mastercard, AMEX, Discover, and more</li>
+            <li>In-store, mobile, and online gateway solutions</li>
+            <li>Contactless and digital wallet support (Apple Pay, Google Pay)</li>
+            <li>Next-day or same-day funding on approved accounts</li>
+            <li>Interchange-plus and flat-rate pricing options available</li>
+            <li>Detailed reporting and complete transaction history</li>
+            <li>Free statement analysis to identify potential savings</li>
+            <li>PCI DSS-compliant security across all channels</li>
+          </ul>
+        </div>
+        <div class="form-card">
+          <h3 style="margin-bottom:6px">Get a Free Statement Analysis</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-bottom:20px">Send us your last processing statement and we'll identify exactly where you're overpaying and what you could save with Marin Payments.</p>
+          <form onsubmit="submitForm(event,'proc-form','proc-success')">
+            <div class="form-row">
+              <div class="fg"><label>Full Name *</label><input required placeholder="Jane Smith"/></div>
+              <div class="fg"><label>Phone *</label><input required placeholder="(555) 000-0000"/></div>
+            </div>
+            <div class="fg"><label>Email *</label><input required type="email" placeholder="you@business.com"/></div>
+            <div class="fg"><label>Business Name</label><input placeholder="My Business LLC"/></div>
+            <div class="fg"><label>How Can We Help?</label><textarea placeholder="Tell us about your current processing setup or what you'd like to improve..."></textarea></div>
+            <button type="submit" class="btn btn-primary btn-full">Request My Free Analysis →</button>
+          </form>
+          <div id="proc-success" class="form-success" style="display:none">✅ &nbsp;Thank you! A specialist will contact you within 1 business day.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Solutions By Environment</span>
+        <h2 class="section-title">Processing Built for How You Do Business</h2>
+      </div>
+      <div class="grid-3 mt40">
+        <div class="card"><div class="card-icon">🏪</div><h3>In-Store</h3><p>Countertop terminals, wireless readers, and integrated POS setups for brick-and-mortar businesses. Accept payments quickly and securely at the register every time.</p></div>
+        <div class="card"><div class="card-icon">🛒</div><h3>Online & E-Commerce</h3><p>Secure payment gateways and virtual terminals for online stores, subscription services, and invoice-based billing. Fully compatible with major e-commerce platforms.</p></div>
+        <div class="card"><div class="card-icon">🔧</div><h3>Mobile & Field</h3><p>Mobile card readers and wireless terminals for businesses on the go — contractors, food trucks, pop-ups, and service providers who take payments anywhere.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Stop Overpaying to Accept Cards</h2>
+    <p>Get a free cost analysis and find out how much your business could save by switching to Marin Payments today.</p>
+    <div class="flex-c">
+      <button class="btn btn-white btn-lg" onclick="showPage('contact')">Request a Free Analysis →</button>
+      <button class="btn btn-outline-white btn-lg" onclick="showPage('contact')">Speak With a Specialist</button>
+    </div>
+  </div>
+
+</div><!-- /processing -->
+
+
+<!-- ════════════════════════════════════════════════════════
+     POS SYSTEMS PAGE
+════════════════════════════════════════════════════════ -->
+<div id="page-pos" class="page">
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('home')">Home</a> <span>›</span> <a onclick="showPage('services')">Services</a> <span>›</span> POS Systems</div>
+      <h1>Smart POS Systems That Simplify Your Operations</h1>
+      <p>The right point-of-sale system does more than process payments. It gives you visibility, control, and efficiency across your entire business operation.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div class="img-ph">
+          <span class="ph-icon">🖥️</span>
+          <span>POS System Product Shot</span>
+          <span class="ph-note">Suggested: Clean product photo of a modern touchscreen terminal or tablet POS setup</span>
+        </div>
+        <div>
+          <span class="section-label">POS Systems</span>
+          <h2 class="section-title">More Than a Register — It's the Brain of Your Business</h2>
+          <p style="color:var(--muted);margin-bottom:20px">Our POS solutions are designed to fit the way your business actually runs. Whether you need a single terminal for a boutique or a full restaurant management platform, we build it around you.</p>
+          <ul class="feat-list">
+            <li>Intuitive touchscreen interface your staff will actually use</li>
+            <li>Real-time inventory tracking and automated low-stock alerts</li>
+            <li>Menu management and modifier support for food service</li>
+            <li>Employee scheduling, time tracking, and access controls</li>
+            <li>Comprehensive sales reporting and daily trend summaries</li>
+            <li>Customer loyalty program and gift card integration</li>
+            <li>Cloud-based dashboard accessible from any device</li>
+            <li>Compatible with existing hardware in many cases</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">POS by Industry</span>
+        <h2 class="section-title">Systems Built for Your Industry</h2>
+      </div>
+      <div class="grid-3 mt40">
+        <div class="card"><div class="card-icon">🏪</div><h3>Retail</h3><p>Manage inventory across locations, run promotions, track best-sellers, and create a smooth, fast checkout experience for every customer from one unified platform.</p></div>
+        <div class="card"><div class="card-icon">🍽️</div><h3>Restaurants & Food Service</h3><p>Table management, kitchen display systems, split-check functionality, and online ordering integration — all designed for the speed and complexity of food service.</p></div>
+        <div class="card"><div class="card-icon">💼</div><h3>Service Businesses</h3><p>Appointment booking, service tracking, customer history, and invoice generation for salons, spas, repair shops, and professional service providers.</p></div>
+      </div>
+      <div class="text-center mt40">
+        <button class="btn btn-primary btn-lg" onclick="showPage('contact')">Get a Free POS Demo →</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Upgrade Your Checkout Experience Today</h2>
+    <p>Modern POS systems, zero headaches. Let us show you what the right system can do for your business efficiency and bottom line.</p>
+    <div class="flex-c">
+      <button class="btn btn-white btn-lg" onclick="showPage('contact')">Request a Demo →</button>
+      <button class="btn btn-outline-white btn-lg" onclick="showPage('contact')">Get a Custom Quote</button>
+    </div>
+  </div>
+
+</div><!-- /pos -->
+
+
+<!-- ════════════════════════════════════════════════════════
+     BUSINESS FUNDING PAGE
+════════════════════════════════════════════════════════ -->
+<div id="page-funding" class="page">
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('home')">Home</a> <span>›</span> <a onclick="showPage('services')">Services</a> <span>›</span> Business Funding</div>
+      <h1>Fast Business Funding When You Need Working Capital</h1>
+      <p>A merchant cash advance is one of the fastest ways to access capital for your business — without the lengthy applications and rigid requirements of a traditional bank loan.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <span class="section-label">Business Funding</span>
+          <h2 class="section-title">Get the Capital You Need to Move Forward</h2>
+          <p style="color:var(--muted);margin-bottom:16px">Whether you're covering a slow season, purchasing equipment, hiring staff, or jumping on a growth opportunity — Marin Payments connects you with business funding solutions designed for speed and flexibility.</p>
+          <p style="color:var(--muted);margin-bottom:20px">A merchant cash advance is not a traditional loan. It's an advance on your future sales, which means repayment flexes with your revenue. When business is strong, you pay back faster. During slower periods, the pace adjusts accordingly.</p>
+          <ul class="feat-list">
+            <li>Short application — completed in just minutes</li>
+            <li>Funding decisions as fast as 24 hours</li>
+            <li>Funds deposited in as little as 1–3 business days</li>
+            <li>Flexible repayment tied to your daily card sales volume</li>
+            <li>No fixed monthly payment — scales with your business</li>
+            <li>No collateral required on most programs</li>
+            <li>Renewals available after a portion is repaid</li>
+          </ul>
+        </div>
+        <div class="form-card">
+          <h3 style="margin-bottom:6px">Apply for Business Funding</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-bottom:20px">Fill out the form below and a funding specialist will reach out to review your options — no obligation required.</p>
+          <form onsubmit="submitForm(event,'fund-form','fund-success')">
+            <div class="form-row">
+              <div class="fg"><label>Full Name *</label><input required placeholder="Jane Smith"/></div>
+              <div class="fg"><label>Phone *</label><input required placeholder="(555) 000-0000"/></div>
+            </div>
+            <div class="fg"><label>Email *</label><input required type="email" placeholder="you@business.com"/></div>
+            <div class="fg"><label>Business Name</label><input placeholder="My Business LLC"/></div>
+            <div class="fg"><label>How Can We Help?</label><textarea placeholder="Tell us about your funding needs or how you plan to use the capital..."></textarea></div>
+            <button type="submit" class="btn btn-primary btn-full">Apply for Funding →</button>
+          </form>
+          <div id="fund-success" class="form-success" style="display:none">✅ &nbsp;Thank you! A funding specialist will contact you within 1 business day.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <div class="text-center" style="text-align:left">
+            <span class="section-label">Common Uses</span>
+            <h2 class="section-title">What Business Owners Use Funding For</h2>
+          </div>
+          <div class="grid-2 mt32" style="gap:16px">
+            <div class="card"><div class="card-icon">⚙️</div><h3>Equipment</h3><p>Upgrade machinery, vehicles, or tools without depleting your cash reserves.</p></div>
+            <div class="card"><div class="card-icon">🏬</div><h3>Inventory</h3><p>Stock up for your busy season or take advantage of bulk pricing opportunities.</p></div>
+            <div class="card"><div class="card-icon">👥</div><h3>Hiring & Payroll</h3><p>Bring on new staff or bridge payroll gaps without disrupting your cash flow.</p></div>
+            <div class="card"><div class="card-icon">🏗️</div><h3>Expansion</h3><p>Open a new location, renovate your space, or launch a new product line.</p></div>
+          </div>
+        </div>
+        <div>
+          <span class="section-label">How It Works</span>
+          <h2 class="section-title" style="margin-bottom:28px">Simple Steps to Get Funded</h2>
+          <div class="step"><div class="step-n">1</div><div><h4>Submit Your Application</h4><p>Complete a short application with basic information about your business and average monthly card sales.</p></div></div>
+          <div class="step"><div class="step-n">2</div><div><h4>Get Your Offer</h4><p>Our funding team reviews your application and presents available funding options — typically within 24 hours.</p></div></div>
+          <div class="step"><div class="step-n">3</div><div><h4>Review and Accept</h4><p>Review the terms clearly and completely. Once you accept, funds are processed and transferred to your account.</p></div></div>
+          <div class="step"><div class="step-n">4</div><div><h4>Receive Your Funds</h4><p>Money is deposited directly into your business bank account in as little as 1–3 business days.</p></div></div>
+          <div class="step"><div class="step-n">5</div><div><h4>Repay Automatically</h4><p>A small percentage of your daily card sales is applied toward repayment. No fixed payment, no surprises.</p></div></div>
+        </div>
+      </div>
+      <div class="hl-box mt32">
+        <p style="font-family:'Sora',sans-serif;font-weight:700;margin-bottom:8px;font-size:.93rem">Important Disclosure</p>
+        <p style="font-size:.87rem;color:var(--slate);line-height:1.7">Merchant cash advances are commercial products, not personal loans. Rates and terms vary based on your business history, revenue, and other factors. All funding offers are subject to approval and underwriting review. Marin Payments works with third-party funding partners and does not guarantee specific funding amounts or terms.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Ready to Access Working Capital?</h2>
+    <p>Talk to a funding specialist today and find out what your business qualifies for — with no commitment required.</p>
+    <div class="flex-c">
+      <button class="btn btn-white btn-lg" onclick="showPage('contact')">Apply for Funding →</button>
+      <button class="btn btn-outline-white btn-lg" onclick="showPage('contact')">Speak With a Specialist</button>
+    </div>
+  </div>
+
+</div><!-- /funding -->
+
+
+<!-- ════════════════════════════════════════════════════════
+     ATM SOLUTIONS PAGE
+════════════════════════════════════════════════════════ -->
+<div id="page-atm" class="page">
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('home')">Home</a> <span>›</span> <a onclick="showPage('services')">Services</a> <span>›</span> ATM Solutions</div>
+      <h1>ATM Placement That Pays Your Business Back</h1>
+      <p>Add an ATM to your business location and create a steady, passive revenue stream — while giving your customers the cash access they need on-site.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <span class="section-label">ATM Solutions</span>
+          <h2 class="section-title">Turn Unused Floor Space Into a Revenue Generator</h2>
+          <p style="color:var(--muted);margin-bottom:16px">Businesses with on-site ATMs consistently see increased foot traffic, higher average in-store spending, and a reliable surcharge revenue stream — all without any upfront cost on qualifying placements.</p>
+          <p style="color:var(--muted);margin-bottom:24px">Marin Payments handles the entire process. From selecting the right machine for your space to installation, cash loading support, maintenance, and compliance — we manage it all so you don't have to.</p>
+          <ul class="feat-list">
+            <li>Free ATM placement for qualified business locations</li>
+            <li>Earn surcharge revenue on every customer transaction</li>
+            <li>Professional installation and full setup handled for you</li>
+            <li>Ongoing maintenance and dedicated technical support</li>
+            <li>24/7 remote monitoring and network compliance</li>
+            <li>Ideal for high-traffic retail, food, and entertainment venues</li>
+          </ul>
+        </div>
+        <div class="img-ph">
+          <span class="ph-icon">🏧</span>
+          <span>ATM in Business Setting</span>
+          <span class="ph-note">Suggested: Modern ATM terminal placed inside a convenience store, bar, or retail location</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">The Business Case for ATMs</span>
+        <h2 class="section-title">Why Smart Business Owners Add ATMs</h2>
+      </div>
+      <div class="grid-3 mt40">
+        <div class="card-dark"><div class="card-icon">💰</div><h3>Passive Revenue Stream</h3><p>Every time a customer uses your ATM, you earn a portion of the surcharge fee. No inventory, no additional labor — just steady income from your floor space.</p></div>
+        <div class="card-dark"><div class="card-icon">📈</div><h3>Increased In-Store Spending</h3><p>Studies consistently show that cash-in-hand customers spend more per visit. Your ATM increases average transaction values and encourages impulse purchases.</p></div>
+        <div class="card-dark"><div class="card-icon">🤝</div><h3>Better Customer Experience</h3><p>Offering on-site cash access is a genuine convenience. It keeps customers in your location longer, reduces frustration, and builds real loyalty over time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <span class="section-label">Is Your Business a Good Fit?</span>
+          <h2 class="section-title">Ideal Locations for ATM Placement</h2>
+          <p style="color:var(--muted);margin-bottom:20px">ATMs perform best in locations with consistent foot traffic and customers who use or need cash. Great candidates include:</p>
+          <div class="ind-grid">
+            <div class="ind-pill">Convenience Stores</div>
+            <div class="ind-pill">Bars & Nightclubs</div>
+            <div class="ind-pill">Restaurants</div>
+            <div class="ind-pill">Salons & Spas</div>
+            <div class="ind-pill">Laundromats</div>
+            <div class="ind-pill">Gas Stations</div>
+            <div class="ind-pill">Hotels & Motels</div>
+            <div class="ind-pill">Retail Shops</div>
+            <div class="ind-pill">Entertainment Venues</div>
+            <div class="ind-pill">Auto Shops</div>
+          </div>
+        </div>
+        <div class="form-card">
+          <h3 style="margin-bottom:6px">Request ATM Placement Info</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-bottom:20px">Tell us about your location and we'll let you know if you qualify for a free ATM placement — no commitment required.</p>
+          <form onsubmit="submitForm(event,'atm-form','atm-success')">
+            <div class="form-row">
+              <div class="fg"><label>Full Name *</label><input required placeholder="Jane Smith"/></div>
+              <div class="fg"><label>Phone *</label><input required placeholder="(555) 000-0000"/></div>
+            </div>
+            <div class="fg"><label>Email *</label><input required type="email" placeholder="you@business.com"/></div>
+            <div class="fg"><label>Business Name & Type</label><input placeholder="e.g. Corner Mart – Convenience Store"/></div>
+            <button type="submit" class="btn btn-primary btn-full">Check My Location →</button>
+          </form>
+          <div id="atm-success" class="form-success" style="display:none">✅ &nbsp;Thank you! We'll be in touch within 1 business day to discuss your location.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Add an ATM and Start Earning</h2>
+    <p>Qualified locations receive free placement and professional installation. Find out if your business qualifies today.</p>
+    <div class="flex-c">
+      <button class="btn btn-white btn-lg" onclick="showPage('contact')">Check My Eligibility →</button>
+      <button class="btn btn-outline-white btn-lg" onclick="showPage('contact')">Speak With a Specialist</button>
+    </div>
+  </div>
+
+</div><!-- /atm -->
+
+
+<!-- ════════════════════════════════════════════════════════
+     CASH DISCOUNT PAGE
+════════════════════════════════════════════════════════ -->
+<div id="page-cash" class="page">
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('home')">Home</a> <span>›</span> <a onclick="showPage('services')">Services</a> <span>›</span> Cash Discount Program</div>
+      <h1>Reduce Your Processing Costs With a Transparent Cash Discount Program</h1>
+      <p>A properly structured cash discount program helps eligible businesses offset the cost of credit card processing — compliantly, transparently, and without disrupting customer relationships.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <span class="section-label">Cash Discount Program</span>
+          <h2 class="section-title">A Smarter Way to Handle Processing Costs</h2>
+          <p style="color:var(--muted);margin-bottom:14px">Credit card processing fees are one of the most consistent operating costs for business owners — often ranging from 2% to 4% or more per transaction. For high-volume merchants, that adds up to thousands of dollars every single month.</p>
+          <p style="color:var(--muted);margin-bottom:14px">A cash discount program addresses this by posting a standard service price and offering a reduction to customers who choose to pay with cash. Customers who pay by card pay the standard posted price. The result is a fully compliant program that can dramatically reduce or eliminate your monthly processing costs.</p>
+          <p style="color:var(--muted);margin-bottom:24px">Not every business is a perfect fit for a cash discount program. We'll review your setup honestly and only recommend it when it makes sense for your situation.</p>
+          <ul class="feat-list">
+            <li>Fully transparent and compliant with card network rules</li>
+            <li>Clearly disclosed pricing on all terminals and signage</li>
+            <li>Works with most modern terminal setups</li>
+            <li>Can reduce or offset a significant portion of card fees</li>
+            <li>Fully customizable based on your business type and volume</li>
+            <li>Ongoing compliance monitoring and support included</li>
+          </ul>
+        </div>
+        <div class="form-card">
+          <h3 style="margin-bottom:6px">Find Out If You Qualify</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-bottom:20px">Not every business is the right fit. Let us review your setup and tell you honestly whether a cash discount program is a smart move for you.</p>
+          <form onsubmit="submitForm(event,'cash-form','cash-success')">
+            <div class="form-row">
+              <div class="fg"><label>Full Name *</label><input required placeholder="Jane Smith"/></div>
+              <div class="fg"><label>Phone *</label><input required placeholder="(555) 000-0000"/></div>
+            </div>
+            <div class="fg"><label>Email *</label><input required type="email" placeholder="you@business.com"/></div>
+            <div class="fg"><label>Business Name</label><input placeholder="My Business LLC"/></div>
+            <div class="fg"><label>Monthly Card Processing Volume (approx)</label><select><option value="">Select a range</option><option>Under $10,000/mo</option><option>$10,000 – $25,000/mo</option><option>$25,000 – $50,000/mo</option><option>$50,000 – $100,000/mo</option><option>Over $100,000/mo</option></select></div>
+            <button type="submit" class="btn btn-primary btn-full">Check My Eligibility →</button>
+          </form>
+          <div id="cash-success" class="form-success" style="display:none">✅ &nbsp;Thank you! A specialist will contact you within 1 business day.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container" style="max-width:740px">
+      <div class="text-center">
+        <span class="section-label">Common Questions</span>
+        <h2 class="section-title">Understanding the Cash Discount Program</h2>
+      </div>
+      <div class="mt40">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Is a cash discount program legal? <i class="faq-icon">+</i></button>
+          <div class="faq-a">Yes. Cash discount programs are permitted by Visa, Mastercard, and other major card networks, provided they are structured and disclosed properly. Pricing must be clearly posted and customers must be informed at the point of sale. Marin Payments ensures your program is configured for full compliance.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How is a cash discount different from a surcharge? <i class="faq-icon">+</i></button>
+          <div class="faq-a">A surcharge adds a fee for customers who pay by card on top of the listed price. A cash discount posts a standard price and then reduces that price for customers who pay with cash. The key difference lies in how the pricing is framed and disclosed — cash discount programs are more broadly permissible and are accepted in more states.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Will my customers be upset? <i class="faq-icon">+</i></button>
+          <div class="faq-a">When implemented transparently — with clear signage at your entrance and terminal messaging during checkout — most customers understand and accept the program. Many businesses across retail, food service, and professional services operate cash discount programs without significant customer pushback.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How much can I actually save? <i class="faq-icon">+</i></button>
+          <div class="faq-a">Savings vary significantly based on your monthly volume, average ticket size, and the percentage of card transactions in your business. We provide a real, detailed analysis based on your actual processing data before making any recommendation — we won't suggest the program unless the numbers make sense for you.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What equipment or software changes are needed? <i class="faq-icon">+</i></button>
+          <div class="faq-a">Most programs work with modern terminals and can be configured through your existing setup with minimal changes. In some cases, a terminal upgrade may be recommended. We handle all of the configuration, setup, and signage so the transition is as smooth as possible for you and your staff.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Find Out How Much Your Business Could Save</h2>
+    <p>Get a free analysis and an honest recommendation on whether a cash discount program is right for you.</p>
+    <div class="flex-c">
+      <button class="btn btn-white btn-lg" onclick="showPage('contact')">Get My Free Analysis →</button>
+      <button class="btn btn-outline-white btn-lg" onclick="showPage('contact')">Speak With a Specialist</button>
+    </div>
+  </div>
+
+</div><!-- /cash -->
+
+
+<!-- ════════════════════════════════════════════════════════
+     CONTACT PAGE
+════════════════════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('home')">Home</a> <span>›</span> Contact</div>
+      <h1>Let's Build the Right Payment Solution for Your Business</h1>
+      <p>Reach out today. A specialist will get back to you within one business day — no pressure, just a straightforward conversation about what we can do for you.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <span class="section-label">Get in Touch</span>
+          <h2 class="section-title">We're Ready When You Are</h2>
+          <p style="color:var(--muted);margin-bottom:28px">Whether you have a specific question, want to explore your options, or are ready to get started — reach out and we'll take it from there. No hard sales, no pressure.</p>
+
+          <div class="contact-box">
+            <div class="contact-box-icon">📞</div>
+            <div>
+              <h4>Call Us</h4>
+              <div class="cb-detail">(800) 555-0100</div>
+              <div class="cb-sub">Monday – Friday, 8am – 6pm EST</div>
+            </div>
+          </div>
+          <div class="contact-box">
+            <div class="contact-box-icon">✉️</div>
+            <div>
+              <h4>Email Us</h4>
+              <div class="cb-detail">info@marinpayments.com</div>
+              <div class="cb-sub">We respond within 24 business hours</div>
+            </div>
+          </div>
+          <div class="contact-box">
+            <div class="contact-box-icon">🌐</div>
+            <div>
+              <h4>Service Area</h4>
+              <div class="cb-detail">All 50 States — Nationwide</div>
+              <div class="cb-sub">Business solutions for every region</div>
+            </div>
+          </div>
+
+          <div class="hl-box mt24">
+            <p style="font-family:'Sora',sans-serif;font-weight:700;margin-bottom:8px;font-size:.93rem">Not sure what you need?</p>
+            <p style="font-size:.88rem;color:var(--slate);line-height:1.7">That's exactly what our free consultations are for. Tell us about your business and your challenges — we'll recommend the right combination of services without any pressure to commit.</p>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3 style="margin-bottom:6px">Send Us a Message</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-bottom:20px">Complete the form and a specialist will follow up within 1 business day.</p>
+          <form onsubmit="submitForm(event,'contact-form','contact-success')">
+            <div class="form-row">
+              <div class="fg"><label>Full Name *</label><input required placeholder="Jane Smith"/></div>
+              <div class="fg"><label>Phone *</label><input required placeholder="(555) 000-0000"/></div>
+            </div>
+            <div class="form-row">
+              <div class="fg"><label>Email Address *</label><input required type="email" placeholder="you@business.com"/></div>
+              <div class="fg"><label>Business Name</label><input placeholder="My Business LLC"/></div>
+            </div>
+            <div class="fg">
+              <label>I'm Interested In</label>
+              <select>
+                <option value="">Select a service...</option>
+                <option>Payment Processing</option>
+                <option>POS System</option>
+                <option>Business Funding</option>
+                <option>ATM Placement</option>
+                <option>Cash Discount Program</option>
+                <option>Multiple Services</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div class="fg"><label>Message</label><textarea placeholder="Tell us about your business, current payment setup, and what you're looking to improve or accomplish..."></textarea></div>
+            <button type="submit" class="btn btn-primary btn-full">Send My Message →</button>
+            <p style="font-size:.74rem;color:#aaa;text-align:center;margin-top:8px">We'll respond within 1 business day. No commitment required.</p>
+          </form>
+          <div id="contact-success" class="form-success" style="display:none">✅ &nbsp;Thank you! A specialist will contact you within 1 business day.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container text-center">
+      <span class="section-label">Nationwide Coverage</span>
+      <h2 class="section-title" style="max-width:580px;margin:0 auto 14px">We Serve Businesses in All 50 States</h2>
+      <p class="section-sub" style="margin:0 auto">Wherever your business is located, Marin Payments has the infrastructure, the partners, and the team to support you. From New York to Los Angeles, and everywhere in between.</p>
+    </div>
+  </section>
+
+</div><!-- /contact -->
+
+
+<!-- ════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">
+        <div class="logo-box" style="width:30px;height:30px">
+          <svg width="15" height="15" viewBox="0 0 18 18" fill="none">
+            <rect x="1" y="5" width="16" height="10" rx="2" stroke="white" stroke-width="1.8"/>
+            <path d="M5 9h8M5 12h4" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        MarinPayments
+      </div>
+      <p class="footer-about">Modern payment solutions for growing businesses nationwide. Credit card processing, POS systems, business funding, ATM placement, and cash discount programs.</p>
+      <div class="footer-badges">
+        <span class="footer-badge">PCI DSS Compliant</span>
+        <span class="footer-badge">Nationwide Service</span>
+        <span class="footer-badge">Trusted Partner</span>
+      </div>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <div class="footer-links">
+        <a onclick="showPage('processing')">Payment Processing</a>
+        <a onclick="showPage('pos')">POS Systems</a>
+        <a onclick="showPage('funding')">Business Funding</a>
+        <a onclick="showPage('atm')">ATM Solutions</a>
+        <a onclick="showPage('cash')">Cash Discount Program</a>
+      </div>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <div class="footer-links">
+        <a onclick="showPage('about')">About Us</a>
+        <a onclick="showPage('services')">All Services</a>
+        <a onclick="showPage('contact')">Contact Us</a>
+        <a onclick="showPage('contact')">Get a Free Quote</a>
+      </div>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <div class="contact-info-item"><span>📞</span> (800) 555-0100</div>
+      <div class="contact-info-item"><span>✉️</span> info@marinpayments.com</div>
+      <div class="contact-info-item"><span>🌐</span> Serving All 50 States</div>
+      <button class="btn btn-primary btn-sm" onclick="showPage('contact')" style="margin-top:14px;width:100%;justify-content:center">Request a Quote →</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Marin Payments. All rights reserved.</span>
+    <span style="color:rgba(255,255,255,.28)">Merchant services for small and mid-sized businesses nationwide.</span>
+  </div>
+</footer>
+
+
+<script>
+// ── PAGE NAVIGATION ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + id);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('.nav-links a[id^="nl-"]').forEach(a => a.classList.remove('active'));
+  const nl = document.getElementById('nl-' + id);
+  if (nl) nl.classList.add('active');
+
+  // Close mobile menu
+  document.getElementById('mobile-menu').classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── MOBILE MENU ──
+function toggleMobile() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+// ── SCROLL NAV SHADOW ──
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ── FAQ TOGGLE ──
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ── FORM SUBMISSION ──
+function submitForm(event, formId, successId) {
+  event.preventDefault();
+  const form = event.target;
+  const success = document.getElementById(successId);
+  form.style.display = 'none';
+  success.style.display = 'flex';
+}
+
+// ── SCROLL REVEAL (lightweight) ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.card, .svc-card, .testi, .why-item, .step, .card-dark').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
